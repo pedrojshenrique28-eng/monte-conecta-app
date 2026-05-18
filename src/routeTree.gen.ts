@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerificacaoRouteImport } from './routes/verificacao'
 import { Route as UploadDocumentosRouteImport } from './routes/upload-documentos'
 import { Route as PendenteAnaliseRouteImport } from './routes/pendente-analise'
+import { Route as HomeClienteRouteImport } from './routes/home-cliente'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
@@ -29,6 +30,11 @@ const UploadDocumentosRoute = UploadDocumentosRouteImport.update({
 const PendenteAnaliseRoute = PendenteAnaliseRouteImport.update({
   id: '/pendente-analise',
   path: '/pendente-analise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeClienteRoute = HomeClienteRouteImport.update({
+  id: '/home-cliente',
+  path: '/home-cliente',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -49,6 +55,7 @@ const CadastroClienteRoute = CadastroClienteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/home-cliente': typeof HomeClienteRoute
   '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/home-cliente': typeof HomeClienteRoute
   '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/home-cliente': typeof HomeClienteRoute
   '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/home-cliente'
     | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
@@ -84,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/home-cliente'
     | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
@@ -92,6 +103,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/home-cliente'
     | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
@@ -101,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HomeClienteRoute: typeof HomeClienteRoute
   PendenteAnaliseRoute: typeof PendenteAnaliseRoute
   UploadDocumentosRoute: typeof UploadDocumentosRoute
   VerificacaoRoute: typeof VerificacaoRoute
@@ -131,6 +144,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PendenteAnaliseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/home-cliente': {
+      id: '/home-cliente'
+      path: '/home-cliente'
+      fullPath: '/home-cliente'
+      preLoaderRoute: typeof HomeClienteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -157,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HomeClienteRoute: HomeClienteRoute,
   PendenteAnaliseRoute: PendenteAnaliseRoute,
   UploadDocumentosRoute: UploadDocumentosRoute,
   VerificacaoRoute: VerificacaoRoute,
