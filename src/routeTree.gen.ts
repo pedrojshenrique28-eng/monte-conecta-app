@@ -15,6 +15,7 @@ import { Route as PendenteAnaliseRouteImport } from './routes/pendente-analise'
 import { Route as HomeClienteRouteImport } from './routes/home-cliente'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProfissionalIdRouteImport } from './routes/profissional.$id'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
@@ -49,6 +50,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfissionalIdRoute = ProfissionalIdRouteImport.update({
+  id: '/profissional/$id',
+  path: '/profissional/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
   id: '/categoria/$slug',
   path: '/categoria/$slug',
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/profissional/$id': typeof ProfissionalIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/profissional/$id': typeof ProfissionalIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/profissional/$id': typeof ProfissionalIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -111,6 +120,7 @@ export interface FileRouteTypes {
     | '/cadastro/cliente'
     | '/cadastro/profissional'
     | '/categoria/$slug'
+    | '/profissional/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
     | '/cadastro/cliente'
     | '/cadastro/profissional'
     | '/categoria/$slug'
+    | '/profissional/$id'
   id:
     | '__root__'
     | '/'
@@ -133,6 +144,7 @@ export interface FileRouteTypes {
     | '/cadastro/cliente'
     | '/cadastro/profissional'
     | '/categoria/$slug'
+    | '/profissional/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -145,6 +157,7 @@ export interface RootRouteChildren {
   CadastroClienteRoute: typeof CadastroClienteRoute
   CadastroProfissionalRoute: typeof CadastroProfissionalRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
+  ProfissionalIdRoute: typeof ProfissionalIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profissional/$id': {
+      id: '/profissional/$id'
+      path: '/profissional/$id'
+      fullPath: '/profissional/$id'
+      preLoaderRoute: typeof ProfissionalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categoria/$slug': {
       id: '/categoria/$slug'
       path: '/categoria/$slug'
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   CadastroClienteRoute: CadastroClienteRoute,
   CadastroProfissionalRoute: CadastroProfissionalRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
+  ProfissionalIdRoute: ProfissionalIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
