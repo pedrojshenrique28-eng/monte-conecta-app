@@ -13,7 +13,10 @@ import { Route as VerificacaoRouteImport } from './routes/verificacao'
 import { Route as UploadDocumentosRouteImport } from './routes/upload-documentos'
 import { Route as PendenteAnaliseRouteImport } from './routes/pendente-analise'
 import { Route as HomeClienteRouteImport } from './routes/home-cliente'
+import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProfissionalIdRouteImport } from './routes/profissional.$id'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
 
@@ -37,9 +40,24 @@ const HomeClienteRoute = HomeClienteRouteImport.update({
   path: '/home-cliente',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuscarRoute = BuscarRouteImport.update({
+  id: '/buscar',
+  path: '/buscar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfissionalIdRoute = ProfissionalIdRouteImport.update({
+  id: '/profissional/$id',
+  path: '/profissional/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CadastroProfissionalRoute = CadastroProfissionalRouteImport.update({
@@ -55,70 +73,91 @@ const CadastroClienteRoute = CadastroClienteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
   '/home-cliente': typeof HomeClienteRoute
   '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/profissional/$id': typeof ProfissionalIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
   '/home-cliente': typeof HomeClienteRoute
   '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/profissional/$id': typeof ProfissionalIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buscar': typeof BuscarRoute
   '/home-cliente': typeof HomeClienteRoute
   '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
+  '/profissional/$id': typeof ProfissionalIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/buscar'
     | '/home-cliente'
     | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
     | '/cadastro/cliente'
     | '/cadastro/profissional'
+    | '/categoria/$slug'
+    | '/profissional/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/buscar'
     | '/home-cliente'
     | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
     | '/cadastro/cliente'
     | '/cadastro/profissional'
+    | '/categoria/$slug'
+    | '/profissional/$id'
   id:
     | '__root__'
     | '/'
+    | '/buscar'
     | '/home-cliente'
     | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
     | '/cadastro/cliente'
     | '/cadastro/profissional'
+    | '/categoria/$slug'
+    | '/profissional/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuscarRoute: typeof BuscarRoute
   HomeClienteRoute: typeof HomeClienteRoute
   PendenteAnaliseRoute: typeof PendenteAnaliseRoute
   UploadDocumentosRoute: typeof UploadDocumentosRoute
   VerificacaoRoute: typeof VerificacaoRoute
   CadastroClienteRoute: typeof CadastroClienteRoute
   CadastroProfissionalRoute: typeof CadastroProfissionalRoute
+  CategoriaSlugRoute: typeof CategoriaSlugRoute
+  ProfissionalIdRoute: typeof ProfissionalIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -151,11 +190,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeClienteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buscar': {
+      id: '/buscar'
+      path: '/buscar'
+      fullPath: '/buscar'
+      preLoaderRoute: typeof BuscarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profissional/$id': {
+      id: '/profissional/$id'
+      path: '/profissional/$id'
+      fullPath: '/profissional/$id'
+      preLoaderRoute: typeof ProfissionalIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadastro/profissional': {
@@ -177,12 +237,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuscarRoute: BuscarRoute,
   HomeClienteRoute: HomeClienteRoute,
   PendenteAnaliseRoute: PendenteAnaliseRoute,
   UploadDocumentosRoute: UploadDocumentosRoute,
   VerificacaoRoute: VerificacaoRoute,
   CadastroClienteRoute: CadastroClienteRoute,
   CadastroProfissionalRoute: CadastroProfissionalRoute,
+  CategoriaSlugRoute: CategoriaSlugRoute,
+  ProfissionalIdRoute: ProfissionalIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
