@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroProfissionalRoute = CadastroProfissionalRouteImport.update({
+  id: '/cadastro/profissional',
+  path: '/cadastro/profissional',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CadastroClienteRoute = CadastroClienteRouteImport.update({
@@ -26,27 +32,31 @@ const CadastroClienteRoute = CadastroClienteRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
+  '/cadastro/profissional': typeof CadastroProfissionalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
+  '/cadastro/profissional': typeof CadastroProfissionalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
+  '/cadastro/profissional': typeof CadastroProfissionalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cadastro/cliente'
+  fullPaths: '/' | '/cadastro/cliente' | '/cadastro/profissional'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cadastro/cliente'
-  id: '__root__' | '/' | '/cadastro/cliente'
+  to: '/' | '/cadastro/cliente' | '/cadastro/profissional'
+  id: '__root__' | '/' | '/cadastro/cliente' | '/cadastro/profissional'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CadastroClienteRoute: typeof CadastroClienteRoute
+  CadastroProfissionalRoute: typeof CadastroProfissionalRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro/profissional': {
+      id: '/cadastro/profissional'
+      path: '/cadastro/profissional'
+      fullPath: '/cadastro/profissional'
+      preLoaderRoute: typeof CadastroProfissionalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadastro/cliente': {
@@ -71,6 +88,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CadastroClienteRoute: CadastroClienteRoute,
+  CadastroProfissionalRoute: CadastroProfissionalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
