@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VerificacaoRouteImport } from './routes/verificacao'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
 
+const VerificacaoRoute = VerificacaoRouteImport.update({
+  id: '/verificacao',
+  path: '/verificacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,36 +37,56 @@ const CadastroClienteRoute = CadastroClienteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cadastro/cliente' | '/cadastro/profissional'
+  fullPaths:
+    | '/'
+    | '/verificacao'
+    | '/cadastro/cliente'
+    | '/cadastro/profissional'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cadastro/cliente' | '/cadastro/profissional'
-  id: '__root__' | '/' | '/cadastro/cliente' | '/cadastro/profissional'
+  to: '/' | '/verificacao' | '/cadastro/cliente' | '/cadastro/profissional'
+  id:
+    | '__root__'
+    | '/'
+    | '/verificacao'
+    | '/cadastro/cliente'
+    | '/cadastro/profissional'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VerificacaoRoute: typeof VerificacaoRoute
   CadastroClienteRoute: typeof CadastroClienteRoute
   CadastroProfissionalRoute: typeof CadastroProfissionalRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/verificacao': {
+      id: '/verificacao'
+      path: '/verificacao'
+      fullPath: '/verificacao'
+      preLoaderRoute: typeof VerificacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +113,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VerificacaoRoute: VerificacaoRoute,
   CadastroClienteRoute: CadastroClienteRoute,
   CadastroProfissionalRoute: CadastroProfissionalRoute,
 }
