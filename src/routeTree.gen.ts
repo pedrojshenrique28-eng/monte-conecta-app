@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerificacaoRouteImport } from './routes/verificacao'
 import { Route as UploadDocumentosRouteImport } from './routes/upload-documentos'
+import { Route as PendenteAnaliseRouteImport } from './routes/pendente-analise'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
@@ -23,6 +24,11 @@ const VerificacaoRoute = VerificacaoRouteImport.update({
 const UploadDocumentosRoute = UploadDocumentosRouteImport.update({
   id: '/upload-documentos',
   path: '/upload-documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PendenteAnaliseRoute = PendenteAnaliseRouteImport.update({
+  id: '/pendente-analise',
+  path: '/pendente-analise',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +49,7 @@ const CadastroClienteRoute = CadastroClienteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/pendente-analise': typeof PendenteAnaliseRoute
   '/upload-documentos': typeof UploadDocumentosRoute
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
@@ -67,6 +76,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
     | '/cadastro/cliente'
@@ -74,6 +84,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
     | '/cadastro/cliente'
@@ -81,6 +92,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/pendente-analise'
     | '/upload-documentos'
     | '/verificacao'
     | '/cadastro/cliente'
@@ -89,6 +101,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PendenteAnaliseRoute: typeof PendenteAnaliseRoute
   UploadDocumentosRoute: typeof UploadDocumentosRoute
   VerificacaoRoute: typeof VerificacaoRoute
   CadastroClienteRoute: typeof CadastroClienteRoute
@@ -109,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/upload-documentos'
       fullPath: '/upload-documentos'
       preLoaderRoute: typeof UploadDocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pendente-analise': {
+      id: '/pendente-analise'
+      path: '/pendente-analise'
+      fullPath: '/pendente-analise'
+      preLoaderRoute: typeof PendenteAnaliseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -137,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PendenteAnaliseRoute: PendenteAnaliseRoute,
   UploadDocumentosRoute: UploadDocumentosRoute,
   VerificacaoRoute: VerificacaoRoute,
   CadastroClienteRoute: CadastroClienteRoute,
@@ -145,3 +166,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
