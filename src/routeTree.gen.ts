@@ -14,6 +14,7 @@ import { Route as UploadDocumentosRouteImport } from './routes/upload-documentos
 import { Route as PendenteAnaliseRouteImport } from './routes/pendente-analise'
 import { Route as HomeClienteRouteImport } from './routes/home-cliente'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 import { Route as CadastroProfissionalRouteImport } from './routes/cadastro.profissional'
 import { Route as CadastroClienteRouteImport } from './routes/cadastro.cliente'
 
@@ -42,6 +43,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CadastroProfissionalRoute = CadastroProfissionalRouteImport.update({
   id: '/cadastro/profissional',
   path: '/cadastro/profissional',
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/verificacao': typeof VerificacaoRoute
   '/cadastro/cliente': typeof CadastroClienteRoute
   '/cadastro/profissional': typeof CadastroProfissionalRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/verificacao'
     | '/cadastro/cliente'
     | '/cadastro/profissional'
+    | '/categoria/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/verificacao'
     | '/cadastro/cliente'
     | '/cadastro/profissional'
+    | '/categoria/$slug'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/verificacao'
     | '/cadastro/cliente'
     | '/cadastro/profissional'
+    | '/categoria/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   VerificacaoRoute: typeof VerificacaoRoute
   CadastroClienteRoute: typeof CadastroClienteRoute
   CadastroProfissionalRoute: typeof CadastroProfissionalRoute
+  CategoriaSlugRoute: typeof CategoriaSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cadastro/profissional': {
       id: '/cadastro/profissional'
       path: '/cadastro/profissional'
@@ -183,7 +203,18 @@ const rootRouteChildren: RootRouteChildren = {
   VerificacaoRoute: VerificacaoRoute,
   CadastroClienteRoute: CadastroClienteRoute,
   CadastroProfissionalRoute: CadastroProfissionalRoute,
+  CategoriaSlugRoute: CategoriaSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
